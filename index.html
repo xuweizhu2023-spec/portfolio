@@ -729,7 +729,13 @@
             margin-bottom: 0.85em;
         }
         .hero-right p:last-of-type { margin-bottom: 1.5em; }
-        .sncf-details strong { display: block; }
+        .accordion-padder p,
+        .accordion-padder li {
+            text-align: justify;
+            text-align-last: start;
+            hyphens: auto;
+        }
+        .sncf-details strong { display: block; text-align: start; }
         .accordion-padder .sncf-details li + li { margin-top: 1em; }
         .edu-exchange {
             grid-template-areas: "date title title" ". detail detail";
@@ -791,9 +797,9 @@
             <span class="expert-tag" data-i18n="profileLabel">À propos</span>
             <h3 data-i18n="profileTitle">Data Analyst spécialisée en contrôle de gestion et RH</h3>
             
-            <p data-i18n="profileIntro">Je transforme des données complexes en outils de pilotage clairs, fiables et réellement adoptés par les métiers.</p>
-            <p data-i18n="profilePractice">Chez SNCF Voyageurs depuis octobre 2024, je développe et maintiens les rapports Power BI des équipes RH et de contrôle de gestion. J’automatise la préparation des données et vérifie les indicateurs avant leur diffusion.</p>
-            <p data-i18n="profileDesign">Mon approche associe expertise analytique (Power BI, Python, SQL et IA générative) et design centré utilisateur. Formée au co-design au CNAM, je conçois chaque solution avec et pour ses utilisateurs finaux.</p>
+            <p data-i18n="profileIntro">Chez SNCF Voyageurs, je conçois des tableaux de bord Power BI pour les équipes RH, le contrôle de gestion et le comité exécutif.</p>
+            <p data-i18n="profilePractice">Pour le reporting mensuel, j’automatise la préparation des données avec Python et je vérifie les résultats avec SQL avant leur diffusion.</p>
+            <p data-i18n="profileDesign">Formée au co-design au CNAM, je construis chaque rapport avec les équipes qui l’utilisent, du choix des indicateurs à leur présentation à l’écran.</p>
             
             <a href="mailto:xuweizhu2023@gmail.com" class="contact-link"><span data-i18n="contact">Me contacter</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         </div>
@@ -833,7 +839,7 @@
             
             <div class="accordion-item">
                 <div class="accordion-header" onclick="toggleAccordion(this)" role="button" tabindex="0" aria-expanded="false">
-                    <div class="job-date" data-i18n="sncfDate">Oct. 2024 à ce jour</div>
+                    <div class="job-date" data-i18n="sncfDate">2024 — 2027</div>
                     <div class="job-title" data-i18n="sncfTitle">Data Analyst — Contrôle de gestion &amp; RH</div>
                     <div class="job-company">— SNCF Voyageurs</div>
                     <div class="job-toggle"><i class="fa-solid fa-arrow-down"></i></div>
@@ -845,7 +851,7 @@
                                 <li data-i18n="sncfBullet1"><strong>Modélisation et exploitation dans Power BI Service</strong>Conception de modèles en étoile, développement et correction de mesures DAX. Publication des rapports, planification des actualisations et configuration de la sécurité au niveau des lignes (RLS).</li>
                                 <li data-i18n="sncfBullet2"><strong>Qualité des données et automatisation</strong>Correction d’un import PDF depuis SharePoint avec Power Query/M. Sur le fichier contrôlé, 61 lignes restituées sur 61, contre 35 auparavant. Traitement des nouveaux PDF à l’actualisation, avec contrôle des volumes, des collisions et des cellules hors grille.</li>
                                 <li data-i18n="sncfBullet3"><strong>Fiabilisation du reporting mensuel</strong>Maintenance de scripts Python pour nettoyer les fichiers Excel et éviter les préparations manuelles répétitives. Vérification des transformations Power Query avec PostgreSQL et analyse des doublons.</li>
-                                <li data-i18n="sncfBullet4"><strong>Indicateurs et accompagnement métier</strong>Conception et développement, pendant deux ans, de tableaux de bord pour le COMEX couvrant l’ensemble des activités de la SA Voyageurs. Adaptation des indicateurs de formation avec plusieurs pôles. Formation de trois alternantes à Power BI et aux métiers RH.</li>
+                                <li data-i18n="sncfBullet4"><strong>Indicateurs et accompagnement métier</strong>Conception et développement, pendant deux ans, de tableaux de bord pour le COMEX couvrant l’ensemble des Activités de la SA Voyageurs. Adaptation des indicateurs de formation avec plusieurs pôles. Formation de trois alternantes à Power BI et aux métiers RH.</li>
                             </ul>
                         </div>
                     </div>
@@ -874,7 +880,7 @@
 
             <div class="accordion-item">
                 <div class="accordion-header" onclick="toggleAccordion(this)" role="button" tabindex="0" aria-expanded="false">
-                    <div class="job-date" data-i18n="talendDate">Mars à août 2022</div>
+                    <div class="job-date" data-i18n="talendDate">2022</div>
                     <div class="job-title" data-i18n="talendTitle">Traductrice technique & coordinatrice Agile</div>
                     <div class="job-company">— TALEND (Qlik)</div>
                     <div class="job-toggle"><i class="fa-solid fa-arrow-down"></i></div>
@@ -911,7 +917,7 @@
                 <div class="edu-card edu-exchange">
                     <div class="edu-date">2017 — 2018</div>
                     <div class="edu-title" data-i18n="education3">Un an d’échange à l’Université d’Osaka</div>
-                    <p class="edu-detail" data-i18n="education3Detail">Dans le cadre de ma licence d’interprétariat japonais à l’Université des études internationales de Shanghai (2015–2019).</p>
+                    <p class="edu-detail" data-i18n="education3Detail">Dans le cadre de la licence d’interprétariat japonais à l’Université des études internationales de Shanghai (2015–2019).</p>
                 </div>
             </div>
         </div>
@@ -947,21 +953,21 @@
                 cvFile: "CV_Joy_Zhu_FR.pdf",
                 profileLabel: "À propos",
                 profileTitle: "Data Analyst spécialisée en contrôle de gestion et RH",
-                profileIntro: "Je transforme des données complexes en outils de pilotage clairs, fiables et réellement adoptés par les métiers.",
-                profilePractice: "Chez SNCF Voyageurs depuis octobre 2024, je développe et maintiens les rapports Power BI des équipes RH et de contrôle de gestion. J’automatise la préparation des données et vérifie les indicateurs avant leur diffusion.",
-                profileDesign: "Mon approche associe expertise analytique (Power BI, Python, SQL et IA générative) et design centré utilisateur. Formée au co-design au CNAM, je conçois chaque solution avec et pour ses utilisateurs finaux.",
+                profileIntro: "Chez SNCF Voyageurs, je conçois des tableaux de bord Power BI pour les équipes RH, le contrôle de gestion et le comité exécutif.",
+                profilePractice: "Pour le reporting mensuel, j’automatise la préparation des données avec Python et je vérifie les résultats avec SQL avant leur diffusion.",
+                profileDesign: "Formée au co-design au CNAM, je construis chaque rapport avec les équipes qui l’utilisent, du choix des indicateurs à leur présentation à l’écran.",
                 contact: "Me contacter",
                 expertiseHeading: "Expertise",
                 languagesSkill: "Bilingue en anglais et japonais",
                 experienceHeading: "Expériences",
                 sncfTitle: "Data Analyst — Contrôle de gestion & RH",
-                sncfDate: "Oct. 2024 à ce jour",
+                sncfDate: "2024 — 2027",
                 sncfBullet1: "<strong>Modélisation et exploitation dans Power BI Service</strong>Conception de modèles en étoile, développement et correction de mesures DAX. Publication des rapports, planification des actualisations et configuration de la sécurité au niveau des lignes (RLS).",
                 sncfBullet2: "<strong>Qualité des données et automatisation</strong>Correction d’un import PDF depuis SharePoint avec Power Query/M. Sur le fichier contrôlé, 61 lignes restituées sur 61, contre 35 auparavant. Traitement des nouveaux PDF à l’actualisation, avec contrôle des volumes, des collisions et des cellules hors grille.",
                 sncfBullet3: "<strong>Fiabilisation du reporting mensuel</strong>Maintenance de scripts Python pour nettoyer les fichiers Excel et éviter les préparations manuelles répétitives. Vérification des transformations Power Query avec PostgreSQL et analyse des doublons.",
-                sncfBullet4: "<strong>Indicateurs et accompagnement métier</strong>Conception et développement, pendant deux ans, de tableaux de bord pour le COMEX couvrant l’ensemble des activités de la SA Voyageurs. Adaptation des indicateurs de formation avec plusieurs pôles. Formation de trois alternantes à Power BI et aux métiers RH.",
+                sncfBullet4: "<strong>Indicateurs et accompagnement métier</strong>Conception et développement, pendant deux ans, de tableaux de bord pour le COMEX couvrant l’ensemble des Activités de la SA Voyageurs. Adaptation des indicateurs de formation avec plusieurs pôles. Formation de trois alternantes à Power BI et aux métiers RH.",
                 talendTitle: "Traductrice technique & coordinatrice Agile",
-                talendDate: "Mars à août 2022",
+                talendDate: "2022",
                 talendContext: "Localisation de contenus techniques de l’anglais vers le japonais. Collaboration avec les équipes produit via GitHub.",
                 researchTitle: "Recherche — Optimisation d'un assistant RH",
                 researchCompany: "— CNAM (IA générative)",
@@ -972,7 +978,7 @@
                 education1: "Master Transition numérique responsable & co-design",
                 education2: "Master Études japonaises",
                 education3: "Un an d’échange à l’Université d’Osaka",
-                education3Detail: "Dans le cadre de ma licence d’interprétariat japonais à l’Université des études internationales de Shanghai (2015–2019).",
+                education3Detail: "Dans le cadre de la licence d’interprétariat japonais à l’Université des études internationales de Shanghai (2015–2019).",
                 credits: "CRÉDITS —",
                 designCreditHref: "https://dribbble.com/shots/14416250-Personal-Portfolio-web-UI"
             },
@@ -986,21 +992,21 @@
                 cvFile: "CV_Joy_Zhu_EN.pdf",
                 profileLabel: "Profile",
                 profileTitle: "Data Analyst specializing in management control and HR",
-                profileIntro: "I turn complex data into clear, reliable reporting tools that teams use to make decisions.",
-                profilePractice: "Since October 2024, I’ve developed and maintained Power BI reports for HR and management control teams at SNCF Voyageurs. I automate data preparation and check the metrics before sharing them.",
-                profileDesign: "My approach combines analytics (Power BI, Python, SQL and generative AI) with user-centered design. Drawing on my co-design training at CNAM, I build each solution with the people who use it.",
+                profileIntro: "At SNCF Voyageurs, I build Power BI dashboards for HR, management control and the executive committee.",
+                profilePractice: "For monthly reporting, I automate data preparation with Python and use SQL to check the results before sharing them.",
+                profileDesign: "Drawing on my co-design training at CNAM, I work with the people who use each report to choose the metrics and decide how to present them.",
                 contact: "Get in touch",
                 expertiseHeading: "Expertise",
                 languagesSkill: "Fluent in English & Japanese",
                 experienceHeading: "Experience",
                 sncfTitle: "Data Analyst — Management Control & HR",
-                sncfDate: "Oct 2024 to present",
+                sncfDate: "2024 — 2027",
                 sncfBullet1: "<strong>Power BI modeling and operations</strong>Design star schemas and develop and troubleshoot DAX measures. Publish reports in Power BI Service, schedule refreshes and configure row-level security (RLS).",
                 sncfBullet2: "<strong>Data quality and automation</strong>Fixed a SharePoint PDF import in Power Query/M. The revised import recovered all 61 rows in the file tested, up from 35. New PDFs are processed on refresh, with checks for row counts, cell collisions and values outside the table grid.",
                 sncfBullet3: "<strong>Monthly reporting</strong>Maintain Python scripts that clean Excel files and eliminate repetitive manual preparation. Verify Power Query transformations with PostgreSQL and investigate duplicate records.",
-                sncfBullet4: "<strong>Executive dashboards and training</strong>Designed and developed dashboards for the executive committee over two years, covering all SNCF Voyageurs business areas. Adapted training metrics with several departments and trained three apprentices in Power BI and HR operations.",
+                sncfBullet4: "<strong>Executive dashboards and training</strong>Designed and developed dashboards for the executive committee over two years, covering all SNCF Voyageurs Business Units. Adapted training metrics with several departments and trained three apprentices in Power BI and HR operations.",
                 talendTitle: "Technical Translator & Agile Coordinator",
-                talendDate: "Mar to Aug 2022",
+                talendDate: "2022",
                 talendContext: "Localized technical content from English into Japanese. Worked with product teams on GitHub.",
                 researchTitle: "Research — Optimizing an HR Assistant",
                 researchCompany: "— CNAM (Generative AI)",
@@ -1011,7 +1017,7 @@
                 education1: "Master’s in Responsible Digital Transformation & Co-design",
                 education2: "Master’s in Japanese Studies",
                 education3: "Exchange year at Osaka University",
-                education3Detail: "Part of my bachelor’s degree in Japanese interpreting at Shanghai International Studies University (2015–2019).",
+                education3Detail: "Part of the bachelor’s degree in Japanese interpreting at Shanghai International Studies University (2015–2019).",
                 credits: "CREDITS —",
                 designCreditHref: "https://dribbble.com/shots/15793443-Personal-Portfolio-Web-UI"
             }

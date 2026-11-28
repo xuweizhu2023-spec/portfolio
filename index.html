@@ -2,13 +2,21 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
+    <script>
+        if (window.location.protocol === 'file:') {
+            const siteAssets = document.createElement('base');
+            siteAssets.href = 'https://xuweizhu.me/';
+            document.head.appendChild(siteAssets);
+        }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Data Analyst en contrôle de gestion et RH chez SNCF Voyageurs. Rapports Power BI, qualité des données et co-design. Disponible pour un CDI à partir d’avril 2027.">
     <link rel="icon" type="image/png" href="womanface_favicon.png">
-    <title>Joy ZHU - Data Analyst Finance & RH</title>
+    <title>Joy ZHU – Data Analyst, contrôle de gestion &amp; RH</title>
     
     <!-- Métadonnées pour le partage LinkedIn -->
-    <meta property="og:title" content="Joy ZHU - Data Analyst Finance & RH">
-    <meta property="og:description" content="Data Analyst Finance & RH — donnée & design d'interface. À la recherche d'un CDI pour Avril 2027.">
+    <meta property="og:title" content="Joy ZHU – Data Analyst, contrôle de gestion &amp; RH">
+    <meta property="og:description" content="Data Analyst en contrôle de gestion et RH chez SNCF Voyageurs. Rapports Power BI, qualité des données et co-design. Disponible pour un CDI à partir d’avril 2027.">
     <meta property="og:type" content="website">
 
     <!-- Police unique : Inter (L'essence du style Suisse) -->
@@ -20,12 +28,28 @@
     <style>
         /* --- CHARTE GRAPHIQUE XUWEI --- */
         :root {
-            --bg-dark: #1B181F; 
-            --text-light: #EBE5DF; 
-            --text-muted: #A09B9D; 
-            
-            --accent-primary: #C86B62; 
-            --grid-line: #3A3540; 
+            --bg-dark: #17151D;
+            --text-light: #F2ECE6;
+            --text-muted: #B7ADB2;
+            --accent-primary: #E17A70;
+            --grid-line: rgba(242, 236, 230, 0.17);
+            --surface-soft: rgba(242, 236, 230, 0.025);
+            --toggle-shadow: rgba(0, 0, 0, 0.28);
+        }
+
+        /* Palette EN inspirée de la gamme minérale et terre cuite de la référence. */
+        body.lang-en {
+            --bg-dark: #A1A5A8;
+            --text-light: #231813;
+            --text-muted: #614A3D;
+            --accent-primary: #9F5D4B;
+            --grid-line: rgba(35, 24, 19, 0.26);
+            --surface-soft: rgba(235, 229, 223, 0.11);
+            --toggle-shadow: rgba(35, 24, 19, 0.24);
+            background-image:
+                radial-gradient(circle at 86% 16%, rgba(159, 93, 75, 0.22), transparent 28%),
+                linear-gradient(155deg, #A1A5A8 0%, #C5BBB1 52%, #9B8C7E 100%);
+            background-attachment: fixed;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -33,10 +57,16 @@
         body {
             font-family: 'Inter', Helvetica, sans-serif;
             background-color: var(--bg-dark);
+            background-image:
+                radial-gradient(circle at 82% 14%, rgba(225, 122, 112, 0.18), transparent 27%),
+                radial-gradient(circle at 16% 88%, rgba(92, 74, 105, 0.18), transparent 31%),
+                linear-gradient(145deg, #17151D 0%, #241E2A 54%, #121116 100%);
+            background-attachment: fixed;
             color: var(--text-light);
             line-height: 1.6;
             overflow-x: hidden;
             text-align: left; 
+            transition: background-color 0.55s ease, color 0.4s ease;
         }
 
         a { text-decoration: none; color: inherit; }
@@ -48,13 +78,13 @@
         }
 
         @keyframes expandLine {
-            from { height: 0; }
-            to { height: 100vh; }
+            from { transform: scaleY(0); }
+            to { transform: scaleY(1); }
         }
 
         @keyframes slideBlock {
-            from { width: 0; }
-            to { width: 12vw; }
+            from { transform: scaleX(0); }
+            to { transform: scaleX(1); }
         }
 
         .animate-up {
@@ -65,24 +95,106 @@
         .delay-1 { animation-delay: 0.1s; }
         .delay-2 { animation-delay: 0.2s; }
 
+        /* --- SÉLECTEUR DE LANGUE FLOTTANT ET UNIVERSEL --- */
+        .language-switcher {
+            position: fixed;
+            right: 28px;
+            bottom: 28px;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            min-height: 58px;
+            padding: 6px;
+            border: 1px solid rgba(242, 236, 230, 0.58);
+            border-radius: 999px;
+            background: rgba(242, 236, 230, 0.96);
+            color: #17151D;
+            box-shadow: 0 14px 36px var(--toggle-shadow);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            transition: transform 0.25s ease, background 0.35s ease, border-color 0.35s ease;
+        }
+
+        .language-switcher:hover { transform: translateY(-3px); }
+        .language-switcher__globe {
+            display: grid;
+            place-items: center;
+            width: 38px;
+            height: 38px;
+            margin-right: 2px;
+            border-right: 1px solid rgba(23, 21, 29, 0.18);
+            font-size: 0.92rem;
+            opacity: 0.78;
+        }
+
+        .language-option {
+            min-width: 42px;
+            min-height: 42px;
+            padding: 0 11px;
+            border: 0;
+            border-radius: 999px;
+            background: transparent;
+            color: inherit;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease;
+        }
+
+        .language-option:hover:not(.is-active) { background: rgba(23, 21, 29, 0.08); }
+        .language-option:focus-visible { outline: 3px solid var(--accent-primary); outline-offset: 2px; }
+        .language-option.is-active {
+            background: var(--accent-primary);
+            color: #fff;
+            transform: scale(1.03);
+        }
+
+        body.lang-en .language-switcher {
+            background: rgba(35, 24, 19, 0.95);
+            border-color: rgba(35, 24, 19, 0.82);
+            color: #EBE5DF;
+        }
+
+        body.lang-en .language-switcher__globe { border-right-color: rgba(235, 229, 223, 0.2); }
+        body.lang-en .language-option:hover:not(.is-active) { background: rgba(235, 229, 223, 0.1); }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
         /* Éléments graphiques (Motion Design) */
         .swiss-line {
             position: absolute;
             width: 1px;
             background-color: var(--accent-primary);
             top: 0;
+            bottom: 0;
             left: 5%;
             z-index: 0;
+            transform-origin: top;
             animation: expandLine 1.5s cubic-bezier(0.85, 0, 0.15, 1) forwards;
         }
         
         .swiss-block {
             position: absolute;
+            width: 12vw;
             height: 180px;
             background-color: var(--accent-primary);
             bottom: 10%;
             right: 0;
             z-index: 0;
+            transform-origin: right;
             animation: slideBlock 1.2s cubic-bezier(0.85, 0, 0.15, 1) forwards;
             animation-delay: 0.6s;
         }
@@ -94,7 +206,15 @@
         }
         .logo { font-size: 1.5em; font-weight: 900; letter-spacing: -1px; text-transform: uppercase; }
         .logo span { color: var(--accent-primary); }
-        .nav-email { font-size: 0.9em; font-weight: 300; color: var(--text-muted); }
+        .nav-email { display: flex; align-items: center; gap: 10px; font-size: 0.9em; font-weight: 400; color: var(--text-muted); }
+        .nav-email::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent-primary);
+            box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent-primary) 14%, transparent);
+        }
 
         /* --- HERO SECTION --- */
         .hero {
@@ -106,6 +226,22 @@
             position: relative;
         }
 
+        .hero::before {
+            position: absolute;
+            top: 50%;
+            right: -5.2em;
+            transform: rotate(90deg) translateY(-50%);
+            color: var(--text-light);
+            font-size: 0.64rem;
+            font-weight: 900;
+            letter-spacing: 0.42em;
+            opacity: 0.48;
+            pointer-events: none;
+        }
+
+        body:not(.lang-en) .hero::before { content: "FRANÇAIS / ÉDITION"; color: var(--accent-primary); }
+        body.lang-en .hero::before { content: "ENGLISH / EDITION"; }
+
         .hero-left { max-width: 400px; z-index: 2; padding-left: 20px; }
         .hero-left h1 {
             font-size: 5.5em; 
@@ -116,30 +252,58 @@
             margin-bottom: 0.3em;
         }
         .hero-left h1 span { color: var(--accent-primary); }
-        .hero-left p { font-size: 1.2em; font-weight: 300; color: var(--text-muted); margin-bottom: 2.5em; text-transform: uppercase; letter-spacing: 2px;}
+        .hero-left p { font-size: 1.08em; font-weight: 700; color: var(--text-muted); margin-bottom: 2.5em; text-transform: uppercase; letter-spacing: 2px;}
 
         .btn-hero {
-            display: inline-block; padding: 15px 35px;
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 22px;
             background: var(--text-light); color: var(--bg-dark);
             border: 2px solid var(--text-light);
             font-weight: 800; font-size: 0.85em; text-transform: uppercase; letter-spacing: 1px;
-            transition: background 0.3s, color 0.3s;
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.15);
+            transition: background 0.3s, color 0.3s, border-color 0.3s, transform 0.3s;
         }
-        .btn-hero:hover { background: var(--bg-dark); color: var(--text-light); }
+        .btn-hero:hover { background: var(--accent-primary); border-color: var(--accent-primary); color: #fff; transform: translateY(-3px); }
+        .btn-hero__icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            color: var(--accent-primary);
+            font-size: 0.92rem;
+            line-height: 1;
+            transition: color 0.3s, transform 0.3s;
+        }
+        .btn-hero:hover .btn-hero__icon { color: #fff; transform: translateY(3px); }
+        .btn-hero:focus-visible, .contact-link:focus-visible, .social-sidebar a:focus-visible { outline: 3px solid var(--accent-primary); outline-offset: 4px; }
 
         .hero-center {
             position: relative;
             z-index: 1;
             display: flex; justify-content: center; align-items: flex-end;
             height: 85vh;
+            isolation: isolate;
         }
         .hero-center img {
+            position: relative;
+            z-index: 1;
             max-height: 100%; width: auto; object-fit: contain;
             -webkit-mask-image: linear-gradient(to top, transparent 0%, black 20%);
             mask-image: linear-gradient(to top, transparent 0%, black 20%);
+            transition: filter 0.45s ease;
         }
 
-        .hero-right { max-width: 480px; z-index: 2; justify-self: end; padding-left: 30px; }
+        body:not(.lang-en) .hero-center img {
+            filter: grayscale(0.1) sepia(0.05) saturate(0.82) contrast(1.08) drop-shadow(0 28px 46px rgba(225, 122, 112, 0.15));
+        }
+
+        body.lang-en .hero-center img {
+            filter: sepia(0.18) saturate(0.78) contrast(0.96) drop-shadow(0 28px 46px rgba(97, 74, 61, 0.18));
+        }
+
+        .hero-right { max-width: 480px; z-index: 2; justify-self: end; padding-left: 30px; border-left: 1px solid var(--grid-line); }
         
         /* --- Harmonisation des 3 éléments (Taille identique à 1.1em) --- */
         .hero-right .expert-tag { color: var(--accent-primary); font-size: 1.1em; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; display: block; }
@@ -151,7 +315,7 @@
         }
         /* --------------------------------------------------------------- */
 
-        .hero-right p { font-size: 0.95em; color: var(--text-muted); line-height: 1.8; margin-bottom: 2em; font-weight: 300; text-align: justify; }
+        .hero-right p { font-size: 0.95em; color: var(--text-muted); line-height: 1.85; margin-bottom: 2em; font-weight: 400; text-align: left; }
         
         .contact-link i { font-weight: 900; } 
         .contact-link:hover { color: var(--text-light); border-color: var(--text-light); }
@@ -160,8 +324,17 @@
             position: absolute; bottom: 5%; left: 5%; padding-left: 20px;
             display: flex; flex-direction: column; gap: 20px;
         }
-        .social-sidebar a { color: var(--text-muted); font-size: 1.2em; transition: color 0.3s; }
-        .social-sidebar a:hover { color: var(--text-light); }
+        .social-sidebar a {
+            display: grid;
+            place-items: center;
+            width: 38px;
+            height: 38px;
+            border: 1px solid var(--grid-line);
+            color: var(--text-muted);
+            font-size: 1em;
+            transition: color 0.3s, background 0.3s, border-color 0.3s, transform 0.3s;
+        }
+        .social-sidebar a:hover { background: var(--accent-primary); border-color: var(--accent-primary); color: #fff; transform: translateY(-3px); }
 
         /* ==========================================================================
            SECTIONS DE CONTENU (GRILLE STRICTE)
@@ -172,16 +345,31 @@
             grid-template-columns: 25% 75%;
             padding: 0;
             border-top: 1px solid var(--grid-line);
+            transition: border-color 0.4s ease, background-color 0.4s ease;
+            counter-increment: portfolio-section;
         }
+
+        body { counter-reset: portfolio-section; }
+        .content-section:nth-of-type(even) { background: var(--surface-soft); }
         
         .section-header { padding: 4em 10%; border-right: 1px solid var(--grid-line); }
         .content-section h2 { font-size: 1.8em; font-weight: 900; text-transform: uppercase; letter-spacing: -0.02em; color: var(--text-light); }
+        .content-section h2::before {
+            content: "0" counter(portfolio-section) " / ";
+            display: block;
+            margin-bottom: 0.8rem;
+            color: var(--accent-primary);
+            font-size: 0.36em;
+            letter-spacing: 0.18em;
+        }
         .section-body { padding: 4em 10%; }
 
         /* --- COMPÉTENCES --- */
         .skills-list { display: grid; grid-template-columns: 1fr 1fr; gap: 2em; list-style: none; }
-        .skills-list li { font-size: 1.2em; font-weight: 300; border-bottom: 1px solid var(--grid-line); padding-bottom: 1em; display: flex; justify-content: space-between; }
+        .skills-list li { font-size: 1.2em; font-weight: 300; border-bottom: 1px solid var(--grid-line); padding-bottom: 1em; display: flex; justify-content: space-between; transition: color 0.25s, padding-left 0.25s; }
         .skills-list li span { color: var(--accent-primary); font-weight: 700; }
+        .skills-list li .skill-name { color: inherit; font-weight: inherit; }
+        .skills-list li:hover { color: var(--text-light); padding-left: 8px; }
         .skills-list li:nth-last-child(1), .skills-list li:nth-last-child(2) { border-bottom: none; padding-bottom: 0; }
 
         /* --- ACCORDÉONS (EXPÉRIENCES) --- */
@@ -204,6 +392,7 @@
         .accordion-item:last-child .accordion-header { padding-bottom: 0; } 
         
         .accordion-header:hover .job-title { color: var(--accent-primary); }
+        .accordion-header:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 8px; }
         
         .job-date { grid-area: date; font-weight: 700; font-size: 1em; color: var(--text-light); }
         .job-title { grid-area: title; font-size: 1.4em; font-weight: 900; letter-spacing: -0.02em; text-transform: uppercase; transition: color 0.3s;}
@@ -234,7 +423,9 @@
             grid-template-areas: "date title school";
             gap: 20px; 
             align-items: center;
+            transition: padding-left 0.25s ease;
         }
+        .edu-card:hover { padding-left: 8px; }
         
         .edu-card:first-child { padding-top: 0; }
         .edu-card:last-child { padding-bottom: 0; border-bottom: none; } 
@@ -245,29 +436,196 @@
 
         /* --- FOOTER --- */
         .site-footer {
-            padding: 2em 5%; font-size: 0.85em; color: var(--text-muted); display: flex; justify-content: space-between;
-            text-transform: uppercase; font-weight: 700; border-top: 1px solid var(--grid-line);
-        }
-        .site-footer a { color: var(--text-light); transition: color 0.3s; }
-        .site-footer a:hover { color: var(--accent-primary); }
+                padding: 2.5em 5%;
+                border-top: 1px solid var(--grid-line);
+            
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 2em;
+            
+                font-size: 0.72em;
+                font-weight: 700;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                color: var(--text-muted);
+            }
+            
+            .credits {
+                display: flex;
+                align-items: center;
+                flex-wrap: wrap;
+                justify-content: flex-end;
+                gap: 8px;
+            }
+            
+            .credits span {
+                font-weight: 400;
+                color: var(--text-muted);
+            }
+            
+            .credits a {
+                color: var(--text-light);
+                position: relative;
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                transition: color 0.25s ease;
+            }
+
+            .credits a i { font-size: 0.78em; opacity: 0.68; transition: transform 0.25s ease, opacity 0.25s ease; }
+            .credits a:hover i { transform: translate(2px, -2px); opacity: 1; }
+            
+            .credits a:hover {
+                color: var(--accent-primary);
+            }
+
+            @media (min-width: 1025px) {
+                .site-footer { padding-right: 220px; }
+            }
+            
+            .credit-separator {
+                margin: 0 5px;
+                opacity: 0.45;
+            }
+            
+            @media (max-width: 1024px) {
+                .site-footer {
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 1em;
+                }
+            
+                .credits {
+                    justify-content: flex-start;
+                    line-height: 1.8;
+                }
+            }
 
         /* ==========================================================================
            MOBILE RESPONSIVE (CENTRE ABSOLU)
            ========================================================================== */
         
-        @keyframes slideBlockMobile {
-            from { width: 0; }
-            to { width: 25vw; } 
-        }
-
         @media (max-width: 1024px) {
-            .hero { grid-template-columns: 1fr; text-align: left; padding: 80px 8% 0 8%; }
-            .hero-center { height: 50vh; order: -1; margin-bottom: 2em; } 
+            body, body.lang-en { background-attachment: scroll; }
+
+            .language-switcher {
+                right: 16px;
+                bottom: 16px;
+                min-height: 54px;
+                padding: 5px;
+                background: #F2ECE6;
+                backdrop-filter: none;
+                -webkit-backdrop-filter: none;
+            }
+            body.lang-en .language-switcher { background: #231813; }
+            .language-switcher__globe { width: 34px; height: 34px; }
+            .language-option { min-width: 39px; min-height: 39px; padding: 0 9px; }
+            .hero::before { display: none; }
+
+            .hero {
+                --mobile-photo-height: clamp(320px, 85vw, 480px);
+                min-height: 0;
+                grid-template-columns: 1fr;
+                text-align: left;
+                padding: 80px 8% 0 8%;
+            }
+            .hero-center {
+                width: min(100%, 520px);
+                height: var(--mobile-photo-height);
+                justify-self: center;
+                order: -1;
+                margin-bottom: 2em;
+                overflow: hidden;
+                contain: layout paint;
+                transform: translateZ(0);
+            }
+            .hero-center.animate-up { animation: none; opacity: 1; }
+            .hero-center img {
+                width: auto;
+                height: 100%;
+                max-width: 100%;
+                max-height: none;
+                object-position: center bottom;
+                backface-visibility: hidden;
+                transform: translateZ(0);
+                will-change: transform;
+            }
+
+            .swiss-block {
+                display: block;
+                z-index: 0;
+                top: calc(80px + var(--mobile-photo-height) - 76px);
+                right: 0;
+                bottom: auto;
+                width: clamp(72px, 24vw, 108px);
+                height: 96px;
+                transform-origin: right;
+                animation: slideBlock 0.9s cubic-bezier(0.85, 0, 0.15, 1) 0.35s both;
+            }
+
+            body:not(.lang-en) .hero-center::before {
+                content: "";
+                position: absolute;
+                z-index: 0;
+                inset: 7% 4% 0;
+                background:
+                    radial-gradient(circle at 52% 34%, rgba(225, 122, 112, 0.3), transparent 34%),
+                    linear-gradient(160deg, rgba(71, 54, 78, 0.72), rgba(23, 21, 29, 0.18) 68%);
+                border: 1px solid rgba(225, 122, 112, 0.16);
+                border-radius: 52% 52% 12% 12%;
+            }
+
+            body:not(.lang-en) .hero-center::after {
+                content: "";
+                position: absolute;
+                z-index: 2;
+                inset: 0;
+                pointer-events: none;
+                background:
+                    linear-gradient(to bottom, transparent 58%, rgba(23, 21, 29, 0.9) 100%),
+                    linear-gradient(to right, rgba(23, 21, 29, 0.48), transparent 18%, transparent 82%, rgba(23, 21, 29, 0.48));
+            }
+
+            body:not(.lang-en) .hero-center img {
+                -webkit-mask-image: radial-gradient(ellipse 78% 96% at 50% 48%, #000 58%, rgba(0, 0, 0, 0.92) 72%, transparent 100%);
+                mask-image: radial-gradient(ellipse 78% 96% at 50% 48%, #000 58%, rgba(0, 0, 0, 0.92) 72%, transparent 100%);
+                filter: grayscale(0.14) sepia(0.06) saturate(0.78) contrast(1.08) brightness(0.96);
+            }
+
+            body.lang-en .hero-center::before {
+                content: "";
+                position: absolute;
+                z-index: 0;
+                inset: 7% 4% 0;
+                background:
+                    radial-gradient(circle at 52% 32%, rgba(159, 93, 75, 0.34), transparent 36%),
+                    linear-gradient(155deg, rgba(97, 74, 61, 0.56), rgba(161, 165, 168, 0.14) 70%);
+                border: 1px solid rgba(35, 24, 19, 0.2);
+                border-radius: 52% 52% 12% 12%;
+            }
+
+            body.lang-en .hero-center::after {
+                content: "";
+                position: absolute;
+                z-index: 2;
+                inset: 0;
+                pointer-events: none;
+                background:
+                    linear-gradient(to bottom, transparent 58%, rgba(155, 140, 126, 0.92) 100%),
+                    linear-gradient(to right, rgba(161, 165, 168, 0.46), transparent 18%, transparent 82%, rgba(155, 140, 126, 0.46));
+            }
+
+            body.lang-en .hero-center img {
+                -webkit-mask-image: radial-gradient(ellipse 78% 96% at 50% 48%, #000 58%, rgba(0, 0, 0, 0.92) 72%, transparent 100%);
+                mask-image: radial-gradient(ellipse 78% 96% at 50% 48%, #000 58%, rgba(0, 0, 0, 0.92) 72%, transparent 100%);
+                filter: sepia(0.22) saturate(0.76) contrast(0.98) brightness(1.02);
+            }
             
             .hero-left { width: 100%; max-width: 100%; justify-self: stretch; margin-bottom: 3em; padding: 0; }
             .hero-left h1 { font-size: 4em; }
             
-            .hero-right { width: 100%; max-width: 100%; justify-self: stretch; margin-top: 1em; padding: 0; }
+            .hero-right { width: 100%; max-width: 100%; justify-self: stretch; margin-top: 1em; padding: 0; border-left: 0; }
             
             /* Harmonisation parfaite sur mobile des trois éléments textuels de la hero-right */
             .hero-right .expert-tag,
@@ -275,12 +633,11 @@
             .contact-link {
                 font-size: clamp(0.8em, 4vw, 1.05em); 
             }
-            .hero-right h3 { white-space: nowrap; letter-spacing: 0; margin-bottom: 1.5em; } 
+            .hero-right h3 { white-space: normal; letter-spacing: 0.02em; margin-bottom: 1.5em; } 
             
-            .hero-right p { text-align: justify; margin-bottom: 2.5em; overflow-wrap: break-word; } 
+            .hero-right p { text-align: left; margin-bottom: 2.5em; overflow-wrap: break-word; } 
             
             .swiss-line { left: 3%; }
-            .swiss-block { height: 100px; animation: slideBlockMobile 1.2s cubic-bezier(0.85, 0, 0.15, 1) forwards; animation-delay: 0.6s; }
             
             .social-sidebar { position: static; flex-direction: row; justify-content: flex-start; margin-top: 2em; margin-bottom: 3em; padding-left: 0;}
             
@@ -324,25 +681,106 @@
             .edu-title { font-size: 1.3em; line-height: 1.2; }
             .edu-school { justify-self: start; text-align: left; font-size: 0.95em; }
             
-            .site-footer { flex-direction: column; align-items: center; gap: 15px; font-size: 0.65em; text-align: center; padding: 3em 5%; }
+            .site-footer {
+                flex-direction: column;
+                align-items: center;
+                gap: 18px;
+                font-size: 0.68em;
+                text-align: center;
+                padding: 3em 6% 9em;
+            }
+            .footer-copyright { width: 100%; text-align: center; }
+            .credits {
+                width: 100%;
+                flex-direction: column;
+                flex-wrap: nowrap;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+                line-height: 1.45;
+                text-align: center;
+            }
+            .credits > span:first-child { margin-bottom: 2px; color: var(--accent-primary); font-weight: 700; }
+            .credits > span:not(:first-child) { display: none; }
+            .credits a { justify-content: center; max-width: 100%; text-align: center; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            .animate-up { opacity: 1; }
+        }
+    </style>
+
+    <style id="portfolio-reading-layout">
+        .logo { margin-inline-start: clamp(12px, 1.4vw, 20px); }
+        .hero-left { container-type: inline-size; width: 100%; min-width: 0; }
+        .hero-right { border-inline-start: 0; width: 100%; min-width: 0; }
+        .hero-right h3 { white-space: normal; }
+        .hero-right p {
+            width: 100%;
+            text-align: justify;
+            text-align-last: start;
+            hyphens: auto;
+            margin-bottom: 0.85em;
+        }
+        .hero-right p:last-of-type { margin-bottom: 1.5em; }
+        .sncf-details strong { display: block; }
+        .accordion-padder .sncf-details li + li { margin-top: 1em; }
+        .edu-exchange {
+            grid-template-areas: "date title title" ". detail detail";
+            row-gap: 0.35em;
+        }
+        .edu-detail { grid-area: detail; color: var(--text-muted); }
+        @media (min-width: 1025px) {
+            .hero {
+                grid-template-columns: minmax(0, 1fr) minmax(0, min(56.667vh, 38%)) minmax(0, 1.10fr);
+                column-gap: clamp(16px, 1.5vw, 24px);
+                min-height: max(100vh, 48rem);
+            }
+            .hero-left h1 { font-size: min(5.5em, 4.25vw); font-size: min(5.5em, 19cqi); }
+            .hero-center img { max-width: 100%; }
+            .hero-right { padding-left: 0; margin-block: 6rem calc(12vh + 180px); }
+        }
+        @media (max-width: 1024px) {
+            .hero-left h1 { font-size: min(4em, 15vw); font-size: min(4em, 19cqi); }
+            .edu-exchange { grid-template-areas: "date" "title" "detail"; }
+        }
+        @media (max-width: 380px) {
+            header { flex-wrap: wrap; gap: 0.25rem 0.6rem; padding-block: 1rem; }
+            .nav-email { overflow-wrap: anywhere; }
         }
     </style>
 </head>
 <body>
 
-    <div class="swiss-line"></div>
-    <div class="swiss-block"></div>
+    <nav class="language-switcher" aria-label="Sélecteur de langue / Language selector">
+        <span class="language-switcher__globe" aria-hidden="true"><i class="fa-solid fa-globe"></i></span>
+        <span class="sr-only">Choisir la langue / Choose language</span>
+        <button class="language-option is-active" type="button" data-lang="fr" lang="fr" title="Français" aria-pressed="true">FR</button>
+        <button class="language-option" type="button" data-lang="en" lang="en" title="English" aria-pressed="false">EN</button>
+    </nav>
 
     <header>
         <div class="logo">Xuwei<span>.</span></div>
-        <div class="nav-email">xuweizhu2023@gmail.com</div>
+        <a class="nav-email" href="mailto:xuweizhu2023@gmail.com">xuweizhu2023@gmail.com</a>
     </header>
 
     <section class="hero">
+        <div class="swiss-line" aria-hidden="true"></div>
+        <div class="swiss-block" aria-hidden="true"></div>
+
         <div class="hero-left animate-up">
-            <h1>Hi,<br>I'm<br><span>Joy</span></h1>
-            <p>Data Analyst Finance & RH</p>
-            <a href="CV Joy Zhu.pdf" target="_blank" class="btn-hero">Télécharger mon CV</a>
+            <h1 data-i18n="heroHeadline">Bonjour,<br>je suis<br><span>Joy</span></h1>
+            <p data-i18n="heroRole">Data Analyst — Contrôle de gestion &amp; RH</p>
+            <a href="CV_Joy_Zhu_FR.pdf" download="CV_Joy_Zhu_FR.pdf" class="btn-hero" id="cvDownload">
+                <span data-i18n="downloadCv">Télécharger mon CV</span>
+                <span class="btn-hero__icon" aria-hidden="true"><i class="fa-solid fa-arrow-down-long"></i></span>
+            </a>
         </div>
 
         <div class="hero-center animate-up delay-1">
@@ -350,32 +788,34 @@
         </div>
 
         <div class="hero-right animate-up delay-2">
-            <span class="expert-tag">Profil</span>
-            <h3>Data Analyst spécialisée Finance & RH</h3>
+            <span class="expert-tag" data-i18n="profileLabel">À propos</span>
+            <h3 data-i18n="profileTitle">Data Analyst spécialisée en contrôle de gestion et RH</h3>
             
-            <p>J'allie rigueur analytique (Power BI, Python, SQL, GenAI) et sens du design centré utilisateur pour transformer des données complexes en outils de pilotage intuitifs, adoptés par les métiers. Formée à la co-conception (Master CNAM), j'aborde chaque projet data avec une approche résolument orientée utilisateur final.</p>
+            <p data-i18n="profileIntro">Je transforme des données complexes en outils de pilotage clairs, fiables et réellement adoptés par les métiers.</p>
+            <p data-i18n="profilePractice">Chez SNCF Voyageurs depuis octobre 2024, je développe et maintiens les rapports Power BI des équipes RH et de contrôle de gestion. J’automatise la préparation des données et vérifie les indicateurs avant leur diffusion.</p>
+            <p data-i18n="profileDesign">Mon approche associe expertise analytique (Power BI, Python, SQL et IA générative) et design centré utilisateur. Formée au co-design au CNAM, je conçois chaque solution avec et pour ses utilisateurs finaux.</p>
             
-            <a href="mailto:xuweizhu2023@gmail.com" class="contact-link">Me Contacter <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="mailto:xuweizhu2023@gmail.com" class="contact-link"><span data-i18n="contact">Me contacter</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         </div>
 
         <div class="social-sidebar animate-up delay-2">
-            <a href="https://www.linkedin.com/in/xuweizhu" target="_blank" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="https://www.linkedin.com/in/xuweizhu" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
             <a href="mailto:xuweizhu2023@gmail.com" title="Email"><i class="fa-solid fa-envelope"></i></a>
-            <a href="https://github.com/xuweizhu2023-spec" target="_blank" title="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="https://github.com/xuweizhu2023-spec" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fa-brands fa-github"></i></a>
         </div>
     </section>
 
     <!-- EXPERTISE -->
     <section class="content-section">
         <div class="section-header animate-up">
-            <h2>Expertise</h2>
+            <h2 data-i18n="expertiseHeading">Expertise</h2>
         </div>
         <div class="section-body animate-up delay-1">
             <ul class="skills-list">
                 <li>Power BI & DAX <span>01</span></li>
                 <li>Python & SQL (PostgreSQL) <span>02</span></li>
                 <li>Power Query & Dataflow <span>03</span></li>
-                <li>Bilingue Anglais & Japonais <span>04</span></li>
+                <li><span class="skill-name" data-i18n="languagesSkill">Bilingue en anglais et japonais</span> <span>04</span></li>
                 <li>LLM & Prompt Engineering <span>05</span></li>
                 <li>Microsoft Azure & Power Platform <span>06</span></li>
                 <li>Agile & Design Thinking <span>07</span></li>
@@ -387,27 +827,25 @@
     <!-- EXPÉRIENCES -->
     <section class="content-section">
         <div class="section-header animate-up">
-            <h2>Expériences</h2>
+            <h2 data-i18n="experienceHeading">Expériences</h2>
         </div>
         <div class="section-body animate-up delay-1">
             
             <div class="accordion-item">
-                <div class="accordion-header" onclick="toggleAccordion(this)">
-                    <div class="job-date">2024 — 2027</div>
-                    <div class="job-title">Data Analyst Finance & RH</div>
+                <div class="accordion-header" onclick="toggleAccordion(this)" role="button" tabindex="0" aria-expanded="false">
+                    <div class="job-date" data-i18n="sncfDate">Oct. 2024 à ce jour</div>
+                    <div class="job-title" data-i18n="sncfTitle">Data Analyst — Contrôle de gestion &amp; RH</div>
                     <div class="job-company">— SNCF Voyageurs</div>
                     <div class="job-toggle"><i class="fa-solid fa-arrow-down"></i></div>
                 </div>
                 <div class="accordion-content">
                     <div class="accordion-inner">
                         <div class="accordion-padder">
-                            <p><strong>Contexte :</strong> Modernisation et fiabilisation du suivi analytique destiné au COMEX.</p>
-                            <ul>
-                                <li><strong>Pilotage financier & social :</strong> Suivi analytique de la masse salariale et des charges de personnel, avec impact direct sur le compte de résultat.</li>
-                                <li><strong>UX/UI et Automatisation BI :</strong> Refonte du pilotage social avec modélisation DAX. Réduction du temps de mise à jour d'une semaine à 5 minutes.</li>
-                                <li><strong>Data Engineering :</strong> Optimisation via Python (format Parquet) et création de flux centralisés via Dataflow Gen1.</li>
-                                <li><strong>Data Quality :</strong> Scripts PostgreSQL et Power Query pour le nettoyage automatisé et la traçabilité rigoureuse.</li>
-                                <li><strong>IA Générative :</strong> Utilisation de LLM et Prompt Engineering avancé pour générer automatiquement des présentations (PPT).</li>
+                            <ul class="sncf-details">
+                                <li data-i18n="sncfBullet1"><strong>Modélisation et exploitation dans Power BI Service</strong>Conception de modèles en étoile, développement et correction de mesures DAX. Publication des rapports, planification des actualisations et configuration de la sécurité au niveau des lignes (RLS).</li>
+                                <li data-i18n="sncfBullet2"><strong>Qualité des données et automatisation</strong>Correction d’un import PDF depuis SharePoint avec Power Query/M. Sur le fichier contrôlé, 61 lignes restituées sur 61, contre 35 auparavant. Traitement des nouveaux PDF à l’actualisation, avec contrôle des volumes, des collisions et des cellules hors grille.</li>
+                                <li data-i18n="sncfBullet3"><strong>Fiabilisation du reporting mensuel</strong>Maintenance de scripts Python pour nettoyer les fichiers Excel et éviter les préparations manuelles répétitives. Vérification des transformations Power Query avec PostgreSQL et analyse des doublons.</li>
+                                <li data-i18n="sncfBullet4"><strong>Indicateurs et accompagnement métier</strong>Conception et développement, pendant deux ans, de tableaux de bord pour le COMEX couvrant l’ensemble des activités de la SA Voyageurs. Adaptation des indicateurs de formation avec plusieurs pôles. Formation de trois alternantes à Power BI et aux métiers RH.</li>
                             </ul>
                         </div>
                     </div>
@@ -415,40 +853,36 @@
             </div>
 
             <div class="accordion-item">
-                <div class="accordion-header" onclick="toggleAccordion(this)">
-                    <div class="job-date">2022</div>
-                    <div class="job-title">Traductrice & Coordination Agile</div>
+                <div class="accordion-header" onclick="toggleAccordion(this)" role="button" tabindex="0" aria-expanded="false">
+                    <div class="job-date">2024 — 2026</div>
+                    <div class="job-title" data-i18n="researchTitle">Recherche — Optimisation d'un assistant RH</div>
+                    <div class="job-company" data-i18n="researchCompany">— CNAM (IA générative)</div>
+                    <div class="job-toggle"><i class="fa-solid fa-arrow-down"></i></div>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-inner">
+                        <div class="accordion-padder">
+                            <p data-i18n="researchContext">Étude du déploiement d’un assistant conversationnel fondé sur un grand modèle de langage (LLM) pour faciliter l’accès aux connaissances RH.</p>
+                            <ul>
+                                <li data-i18n="researchBullet1">Analyse des indicateurs d’adoption et refonte des interactions pour améliorer la fiabilité des réponses et la confiance des utilisateurs.</li>
+                                <li data-i18n="researchBullet2">Prise en compte de l’impact environnemental dans les choix de conception.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)" role="button" tabindex="0" aria-expanded="false">
+                    <div class="job-date" data-i18n="talendDate">Mars à août 2022</div>
+                    <div class="job-title" data-i18n="talendTitle">Traductrice technique & coordinatrice Agile</div>
                     <div class="job-company">— TALEND (Qlik)</div>
                     <div class="job-toggle"><i class="fa-solid fa-arrow-down"></i></div>
                 </div>
                 <div class="accordion-content">
                     <div class="accordion-inner">
                         <div class="accordion-padder">
-                            <p><strong>Contexte :</strong> Traduction technique de contenus logiciels et coordination de projets dans un environnement international.</p>
-                            <ul>
-                                <li>Traduction technique spécialisée (Anglais-Japonais) de documentations complexes dans le respect strict des délais (time-to-market).</li>
-                                <li>Coordination d'équipes produit via GitHub au sein d'un écosystème Agile.</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="accordion-item">
-                <div class="accordion-header" onclick="toggleAccordion(this)">
-                    <div class="job-date">2024 — 2026</div>
-                    <div class="job-title">Recherche : Optimisation "Bot RH"</div>
-                    <div class="job-company">— CNAM (IA Générative)</div>
-                    <div class="job-toggle"><i class="fa-solid fa-arrow-down"></i></div>
-                </div>
-                <div class="accordion-content">
-                    <div class="accordion-inner">
-                        <div class="accordion-padder">
-                            <p><strong>Contexte :</strong> Étude sur le déploiement d'un chatbot propulsé par un LLM dédié à l'extraction de connaissances RH complexes.</p>
-                            <ul>
-                                <li>Analyse des métriques d'adoption et refonte du design d'interaction pour maximiser la fiabilité des réponses.</li>
-                                <li>Démarche centrée sur le numérique responsable (Green IT).</li>
-                            </ul>
+                            <p data-i18n="talendContext">Localisation de contenus techniques de l’anglais vers le japonais. Collaboration avec les équipes produit via GitHub.</p>
                         </div>
                     </div>
                 </div>
@@ -460,36 +894,176 @@
     <!-- FORMATIONS -->
     <section class="content-section" style="border-bottom: none;">
         <div class="section-header animate-up">
-            <h2>Formation</h2>
+            <h2 data-i18n="educationHeading">Formation</h2>
         </div>
         <div class="section-body animate-up delay-1">
             <div class="education-grid">
                 <div class="edu-card">
                     <div class="edu-date">2024 — 2026</div>
-                    <div class="edu-title">Master Transition Numérique & Co-design</div>
+                    <div class="edu-title" data-i18n="education1">Master Transition numérique responsable &amp; co-design</div>
                     <div class="edu-school">— CNAM</div>
                 </div>
                 <div class="edu-card">
-                    <div class="edu-date">2021 — 2024</div>
-                    <div class="edu-title">Master Études japonaises</div>
+                    <div class="edu-date">2021 — 2023</div>
+                    <div class="edu-title" data-i18n="education2">Master Études japonaises</div>
                     <div class="edu-school">— INALCO</div>
                 </div>
-                <div class="edu-card">
+                <div class="edu-card edu-exchange">
                     <div class="edu-date">2017 — 2018</div>
-                    <div class="edu-title">Programme d'échange</div>
-                    <div class="edu-school">— Université d'Osaka</div>
+                    <div class="edu-title" data-i18n="education3">Un an d’échange à l’Université d’Osaka</div>
+                    <p class="edu-detail" data-i18n="education3Detail">Dans le cadre de ma licence d’interprétariat japonais à l’Université des études internationales de Shanghai (2015–2019).</p>
                 </div>
             </div>
         </div>
     </section>
 
     <footer class="site-footer">
-        <div>&copy; 2026 XUWEI ZHU</div>
-        <div>INSPIRATION : <a href="https://dribbble.com/shots/26095556-Personal-Portfolio-web-UI" target="_blank">TAJRIN NAHAR</a> & SWISS STYLE</div>
+        <div class="footer-copyright">&copy; 2026 XUWEI ZHU</div>
+
+    <div class="credits">
+        <span data-i18n="credits">CRÉDITS —</span>
+        <a id="designCreditLink" href="https://dribbble.com/shots/14416250-Personal-Portfolio-web-UI"
+           target="_blank" rel="noopener noreferrer">
+            DESIGN / TAJRIN NAHAR <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+        </a>
+        <span>·</span>
+        <a href="https://thenounproject.com/icon/woman-face-3424698/"
+           target="_blank" rel="noopener noreferrer">
+            ICON / LAYMIK <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+        </a>
+    </div>
     </footer>
 
     <!-- JS -->
     <script>
+        const translations = {
+            fr: {
+                pageTitle: "Joy ZHU – Data Analyst, contrôle de gestion & RH",
+                metaTitle: "Joy ZHU – Data Analyst, contrôle de gestion & RH",
+                metaDescription: "Data Analyst en contrôle de gestion et RH chez SNCF Voyageurs. Rapports Power BI, qualité des données et co-design. Disponible pour un CDI à partir d’avril 2027.",
+                heroHeadline: "Bonjour,<br>je suis<br><span>Joy</span>",
+                heroRole: "Data Analyst — Contrôle de gestion & RH",
+                downloadCv: "Télécharger mon CV",
+                cvFile: "CV_Joy_Zhu_FR.pdf",
+                profileLabel: "À propos",
+                profileTitle: "Data Analyst spécialisée en contrôle de gestion et RH",
+                profileIntro: "Je transforme des données complexes en outils de pilotage clairs, fiables et réellement adoptés par les métiers.",
+                profilePractice: "Chez SNCF Voyageurs depuis octobre 2024, je développe et maintiens les rapports Power BI des équipes RH et de contrôle de gestion. J’automatise la préparation des données et vérifie les indicateurs avant leur diffusion.",
+                profileDesign: "Mon approche associe expertise analytique (Power BI, Python, SQL et IA générative) et design centré utilisateur. Formée au co-design au CNAM, je conçois chaque solution avec et pour ses utilisateurs finaux.",
+                contact: "Me contacter",
+                expertiseHeading: "Expertise",
+                languagesSkill: "Bilingue en anglais et japonais",
+                experienceHeading: "Expériences",
+                sncfTitle: "Data Analyst — Contrôle de gestion & RH",
+                sncfDate: "Oct. 2024 à ce jour",
+                sncfBullet1: "<strong>Modélisation et exploitation dans Power BI Service</strong>Conception de modèles en étoile, développement et correction de mesures DAX. Publication des rapports, planification des actualisations et configuration de la sécurité au niveau des lignes (RLS).",
+                sncfBullet2: "<strong>Qualité des données et automatisation</strong>Correction d’un import PDF depuis SharePoint avec Power Query/M. Sur le fichier contrôlé, 61 lignes restituées sur 61, contre 35 auparavant. Traitement des nouveaux PDF à l’actualisation, avec contrôle des volumes, des collisions et des cellules hors grille.",
+                sncfBullet3: "<strong>Fiabilisation du reporting mensuel</strong>Maintenance de scripts Python pour nettoyer les fichiers Excel et éviter les préparations manuelles répétitives. Vérification des transformations Power Query avec PostgreSQL et analyse des doublons.",
+                sncfBullet4: "<strong>Indicateurs et accompagnement métier</strong>Conception et développement, pendant deux ans, de tableaux de bord pour le COMEX couvrant l’ensemble des activités de la SA Voyageurs. Adaptation des indicateurs de formation avec plusieurs pôles. Formation de trois alternantes à Power BI et aux métiers RH.",
+                talendTitle: "Traductrice technique & coordinatrice Agile",
+                talendDate: "Mars à août 2022",
+                talendContext: "Localisation de contenus techniques de l’anglais vers le japonais. Collaboration avec les équipes produit via GitHub.",
+                researchTitle: "Recherche — Optimisation d'un assistant RH",
+                researchCompany: "— CNAM (IA générative)",
+                researchContext: "Étude du déploiement d’un assistant conversationnel fondé sur un grand modèle de langage (LLM) pour faciliter l’accès aux connaissances RH.",
+                researchBullet1: "Analyse des indicateurs d’adoption et refonte des interactions pour améliorer la fiabilité des réponses et la confiance des utilisateurs.",
+                researchBullet2: "Prise en compte de l’impact environnemental dans les choix de conception.",
+                educationHeading: "Formation",
+                education1: "Master Transition numérique responsable & co-design",
+                education2: "Master Études japonaises",
+                education3: "Un an d’échange à l’Université d’Osaka",
+                education3Detail: "Dans le cadre de ma licence d’interprétariat japonais à l’Université des études internationales de Shanghai (2015–2019).",
+                credits: "CRÉDITS —",
+                designCreditHref: "https://dribbble.com/shots/14416250-Personal-Portfolio-web-UI"
+            },
+            en: {
+                pageTitle: "Joy ZHU – Data Analyst, Management Control & HR",
+                metaTitle: "Joy ZHU – Data Analyst, Management Control & HR",
+                metaDescription: "Data Analyst in management control and HR at SNCF Voyageurs. Power BI reporting, data quality and co-design. Available for a permanent role from April 2027.",
+                heroHeadline: "Hi,<br>I'm<br><span>Joy</span>",
+                heroRole: "Data Analyst — Management Control & HR",
+                downloadCv: "Download my resume",
+                cvFile: "CV_Joy_Zhu_EN.pdf",
+                profileLabel: "Profile",
+                profileTitle: "Data Analyst specializing in management control and HR",
+                profileIntro: "I turn complex data into clear, reliable reporting tools that teams use to make decisions.",
+                profilePractice: "Since October 2024, I’ve developed and maintained Power BI reports for HR and management control teams at SNCF Voyageurs. I automate data preparation and check the metrics before sharing them.",
+                profileDesign: "My approach combines analytics (Power BI, Python, SQL and generative AI) with user-centered design. Drawing on my co-design training at CNAM, I build each solution with the people who use it.",
+                contact: "Get in touch",
+                expertiseHeading: "Expertise",
+                languagesSkill: "Fluent in English & Japanese",
+                experienceHeading: "Experience",
+                sncfTitle: "Data Analyst — Management Control & HR",
+                sncfDate: "Oct 2024 to present",
+                sncfBullet1: "<strong>Power BI modeling and operations</strong>Design star schemas and develop and troubleshoot DAX measures. Publish reports in Power BI Service, schedule refreshes and configure row-level security (RLS).",
+                sncfBullet2: "<strong>Data quality and automation</strong>Fixed a SharePoint PDF import in Power Query/M. The revised import recovered all 61 rows in the file tested, up from 35. New PDFs are processed on refresh, with checks for row counts, cell collisions and values outside the table grid.",
+                sncfBullet3: "<strong>Monthly reporting</strong>Maintain Python scripts that clean Excel files and eliminate repetitive manual preparation. Verify Power Query transformations with PostgreSQL and investigate duplicate records.",
+                sncfBullet4: "<strong>Executive dashboards and training</strong>Designed and developed dashboards for the executive committee over two years, covering all SNCF Voyageurs business areas. Adapted training metrics with several departments and trained three apprentices in Power BI and HR operations.",
+                talendTitle: "Technical Translator & Agile Coordinator",
+                talendDate: "Mar to Aug 2022",
+                talendContext: "Localized technical content from English into Japanese. Worked with product teams on GitHub.",
+                researchTitle: "Research — Optimizing an HR Assistant",
+                researchCompany: "— CNAM (Generative AI)",
+                researchContext: "Studied the rollout of a conversational assistant that uses a large language model (LLM) to help staff find HR information.",
+                researchBullet1: "Analyzed adoption metrics and redesigned interactions to improve answer reliability and user trust.",
+                researchBullet2: "Factored environmental impact into design decisions.",
+                educationHeading: "Education",
+                education1: "Master’s in Responsible Digital Transformation & Co-design",
+                education2: "Master’s in Japanese Studies",
+                education3: "Exchange year at Osaka University",
+                education3Detail: "Part of my bachelor’s degree in Japanese interpreting at Shanghai International Studies University (2015–2019).",
+                credits: "CREDITS —",
+                designCreditHref: "https://dribbble.com/shots/15793443-Personal-Portfolio-Web-UI"
+            }
+        };
+
+        const languageButtons = document.querySelectorAll('.language-option');
+        const cvDownload = document.getElementById('cvDownload');
+        const designCreditLink = document.getElementById('designCreditLink');
+
+        function setLanguage(lang, updateUrl = false) {
+            const isEnglish = lang === 'en';
+            const copy = translations[lang];
+
+            document.documentElement.lang = lang;
+            document.body.classList.toggle('lang-en', isEnglish);
+            document.title = copy.pageTitle;
+
+            document.querySelectorAll('[data-i18n]').forEach((element) => {
+                const key = element.dataset.i18n;
+                if (copy[key]) element.innerHTML = copy[key];
+            });
+
+            document.querySelector('meta[property="og:title"]').setAttribute('content', copy.metaTitle);
+            document.querySelector('meta[property="og:description"]').setAttribute('content', copy.metaDescription);
+            document.querySelector('meta[name="description"]').setAttribute('content', copy.metaDescription);
+            cvDownload.setAttribute('href', copy.cvFile);
+            cvDownload.setAttribute('download', copy.cvFile);
+            cvDownload.setAttribute('aria-label', copy.downloadCv);
+            designCreditLink.setAttribute('href', copy.designCreditHref);
+
+            languageButtons.forEach((button) => {
+                const isActive = button.dataset.lang === lang;
+                button.classList.toggle('is-active', isActive);
+                button.setAttribute('aria-pressed', String(isActive));
+            });
+
+            if (updateUrl && window.history?.replaceState) {
+                try {
+                    const url = new URL(window.location.href);
+                    if (isEnglish) url.searchParams.set('lang', 'en');
+                    else url.searchParams.delete('lang');
+                    window.history.replaceState({}, '', url);
+                } catch (error) {
+                    /* Le basculement reste fonctionnel si le fichier est ouvert localement. */
+                }
+            }
+        }
+
+        languageButtons.forEach((button) => {
+            button.addEventListener('click', () => setLanguage(button.dataset.lang, true));
+        });
+
         function toggleAccordion(element) {
             const content = element.nextElementSibling;
             const icon = element.querySelector('.job-toggle i');
@@ -497,16 +1071,35 @@
             if (content.classList.contains('active')) {
                 content.classList.remove('active');
                 icon.style.transform = 'rotate(0deg)';
+                element.setAttribute('aria-expanded', 'false');
             } else {
                 document.querySelectorAll('.accordion-content').forEach(c => c.classList.remove('active'));
                 document.querySelectorAll('.job-toggle i').forEach(i => i.style.transform = 'rotate(0deg)');
+                document.querySelectorAll('.accordion-header').forEach(h => h.setAttribute('aria-expanded', 'false'));
                 
                 content.classList.add('active');
                 icon.style.transform = 'rotate(180deg)';
+                element.setAttribute('aria-expanded', 'true');
             }
         }
 
         document.addEventListener('DOMContentLoaded', () => {
+            const requestedLanguage = new URLSearchParams(window.location.search).get('lang');
+            const browserLanguage = (navigator.languages?.[0] || navigator.language || 'fr').toLowerCase();
+            const initialLanguage = requestedLanguage === 'fr' || requestedLanguage === 'en'
+                ? requestedLanguage
+                : (browserLanguage.startsWith('fr') ? 'fr' : 'en');
+            setLanguage(initialLanguage);
+
+            document.querySelectorAll('.accordion-header').forEach((header) => {
+                header.addEventListener('keydown', (event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        toggleAccordion(header);
+                    }
+                });
+            });
+
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {

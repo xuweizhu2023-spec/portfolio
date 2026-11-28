@@ -742,7 +742,33 @@
             row-gap: 0.35em;
         }
         .edu-detail { grid-area: detail; color: var(--text-muted); }
+        .institution {
+            justify-self: start;
+            text-align: start;
+            text-transform: none;
+            font-size: 1.05rem;
+            font-weight: 400;
+            line-height: 1.35;
+        }
+        .institution-note {
+            display: block;
+            margin-top: 0.18em;
+            font-size: 0.875em;
+        }
         @media (min-width: 1025px) {
+            .content-section {
+                --date-column: clamp(7.75rem, 12.7vw, 11.25rem);
+                --row-gap-x: clamp(0.75rem, 1.45vw, 1.25rem);
+            }
+            .accordion-header, .edu-card {
+                grid-template-columns: var(--date-column) minmax(0, 1fr) 9rem 1.25rem;
+                column-gap: var(--row-gap-x);
+            }
+            .edu-card { grid-template-areas: "date title school ."; }
+            .edu-exchange { grid-template-areas: "date title title title" ". detail detail detail"; }
+            .accordion-padder p, .accordion-padder ul {
+                margin-inline-start: calc(var(--date-column) + var(--row-gap-x));
+            }
             .hero {
                 grid-template-columns: minmax(0, 1fr) minmax(0, min(56.667vh, 38%)) minmax(0, 1.10fr);
                 column-gap: clamp(16px, 1.5vw, 24px);
@@ -755,6 +781,7 @@
         @media (max-width: 1024px) {
             .hero-left h1 { font-size: min(4em, 15vw); font-size: min(4em, 19cqi); }
             .edu-exchange { grid-template-areas: "date" "title" "detail"; }
+            .institution { font-size: 0.95rem; }
         }
         @media (max-width: 380px) {
             header { flex-wrap: wrap; gap: 0.25rem 0.6rem; padding-block: 1rem; }
@@ -841,7 +868,7 @@
                 <div class="accordion-header" onclick="toggleAccordion(this)" role="button" tabindex="0" aria-expanded="false">
                     <div class="job-date" data-i18n="sncfDate">2024 — 2027</div>
                     <div class="job-title" data-i18n="sncfTitle">Data Analyst — Contrôle de gestion &amp; RH</div>
-                    <div class="job-company">— SNCF Voyageurs</div>
+                    <div class="job-company institution">SNCF Voyageurs</div>
                     <div class="job-toggle"><i class="fa-solid fa-arrow-down"></i></div>
                 </div>
                 <div class="accordion-content">
@@ -862,7 +889,9 @@
                 <div class="accordion-header" onclick="toggleAccordion(this)" role="button" tabindex="0" aria-expanded="false">
                     <div class="job-date">2024 — 2026</div>
                     <div class="job-title" data-i18n="researchTitle">Recherche — Optimisation d'un assistant RH</div>
-                    <div class="job-company" data-i18n="researchCompany">— CNAM (IA générative)</div>
+                    <div class="job-company institution">CNAM
+                        <span class="institution-note" data-i18n="researchFocus">(IA générative)</span>
+                    </div>
                     <div class="job-toggle"><i class="fa-solid fa-arrow-down"></i></div>
                 </div>
                 <div class="accordion-content">
@@ -882,7 +911,9 @@
                 <div class="accordion-header" onclick="toggleAccordion(this)" role="button" tabindex="0" aria-expanded="false">
                     <div class="job-date" data-i18n="talendDate">2022</div>
                     <div class="job-title" data-i18n="talendTitle">Traductrice technique & coordinatrice Agile</div>
-                    <div class="job-company">— TALEND (Qlik)</div>
+                    <div class="job-company institution">Talend
+                        <span class="institution-note">(Qlik)</span>
+                    </div>
                     <div class="job-toggle"><i class="fa-solid fa-arrow-down"></i></div>
                 </div>
                 <div class="accordion-content">
@@ -907,12 +938,12 @@
                 <div class="edu-card">
                     <div class="edu-date">2024 — 2026</div>
                     <div class="edu-title" data-i18n="education1">Master Transition numérique responsable &amp; co-design</div>
-                    <div class="edu-school">— CNAM</div>
+                    <div class="edu-school institution">CNAM</div>
                 </div>
                 <div class="edu-card">
                     <div class="edu-date">2021 — 2023</div>
                     <div class="edu-title" data-i18n="education2">Master Études japonaises</div>
-                    <div class="edu-school">— INALCO</div>
+                    <div class="edu-school institution">INALCO</div>
                 </div>
                 <div class="edu-card edu-exchange">
                     <div class="edu-date">2017 — 2018</div>
@@ -970,7 +1001,7 @@
                 talendDate: "2022",
                 talendContext: "Localisation de contenus techniques de l’anglais vers le japonais. Collaboration avec les équipes produit via GitHub.",
                 researchTitle: "Recherche — Optimisation d'un assistant RH",
-                researchCompany: "— CNAM (IA générative)",
+                researchFocus: "(IA générative)",
                 researchContext: "Étude du déploiement d’un assistant conversationnel fondé sur un grand modèle de langage (LLM) pour faciliter l’accès aux connaissances RH.",
                 researchBullet1: "Analyse des indicateurs d’adoption et refonte des interactions pour améliorer la fiabilité des réponses et la confiance des utilisateurs.",
                 researchBullet2: "Prise en compte de l’impact environnemental dans les choix de conception.",
@@ -1009,7 +1040,7 @@
                 talendDate: "2022",
                 talendContext: "Localized technical content from English into Japanese. Worked with product teams on GitHub.",
                 researchTitle: "Research — Optimizing an HR Assistant",
-                researchCompany: "— CNAM (Generative AI)",
+                researchFocus: "(Generative AI)",
                 researchContext: "Studied the rollout of a conversational assistant that uses a large language model (LLM) to help staff find HR information.",
                 researchBullet1: "Analyzed adoption metrics and redesigned interactions to improve answer reliability and user trust.",
                 researchBullet2: "Factored environmental impact into design decisions.",

@@ -22,7 +22,7 @@
     <!-- Police unique : Inter (L'essence du style Suisse) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&amp;family=Inter:wght@300;400;700;900&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
@@ -763,50 +763,76 @@
             min-inline-size: 0;
             padding-inline: clamp(5vw, calc(10vw - 2rem), 7.5vw);
             container: entries / inline-size;
-            --date-slot: clamp(0px, calc(62.5cqi - 14rem), min(23.5cqi, 12.5rem));
-            --institution-slot: clamp(0px, calc(75cqi - 27rem), 10.25rem);
+            --date-slot: clamp(0px, calc(68cqi - 26rem), 12.5rem);
+            --institution-slot: clamp(0px, calc(55cqi - 31rem), 10.25rem);
         }
         .timeline-section .accordion-header, .timeline-section .edu-card {
             grid-template-columns: var(--date-slot) minmax(0, 1fr) var(--institution-slot) 2.5rem;
             gap: 0.35rem 0;
         }
         .timeline-section .accordion-header {
-            grid-template-areas: ". date date icon" ". title . icon" ". company company icon";
+            grid-template-areas: ". date date icon" ". title title title" ". company company company";
         }
         .timeline-section .edu-card {
-            grid-template-areas: ". date date ." ". title . ." ". school school .";
+            grid-template-areas: ". date date ." ". title title title" ". school school school";
         }
         .timeline-section .edu-exchange {
-            grid-template-areas: ". date date ." ". title . ." ". detail detail .";
+            grid-template-areas: ". date date ." ". title title title" ". detail detail detail";
         }
         .job-title, .edu-title {
+            container: title-line / inline-size;
             min-inline-size: 0;
-            max-inline-size: 34ch;
-            font-size: clamp(1.25rem, calc(1.05rem + 0.7cqi), 1.4rem);
+            font-size: clamp(1.125rem, calc(1.05rem + 0.7cqi), 1.4rem);
             line-height: 1.25;
             text-align: start;
-            text-wrap: balance;
-            word-spacing: normal;
-            overflow-wrap: anywhere;
         }
+        .entry-title-text {
+            display: block;
+            inline-size: max-content;
+            white-space: nowrap;
+            font-family: 'Inter', Helvetica, sans-serif;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            text-transform: uppercase;
+            font-size: min(1em, calc(99cqi / var(--full-em, 42)));
+        }
+        @container title-line (max-width: 31rem) {
+            .entry-title-text {
+                font-family: 'Barlow Condensed', 'Arial Narrow', 'Inter', sans-serif;
+                font-weight: 700;
+                letter-spacing: normal;
+                text-transform: none;
+                font-size: min(1em, calc(99cqi / var(--compact-em, 32)));
+            }
+        }
+        .title-ruler {
+            container: title-line / inline-size;
+            position: fixed;
+            inset: 0 auto auto 0;
+            height: 0;
+            overflow: hidden;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .title-ruler > .entry-title-text { font-size: 64px; }
         .timeline-section .accordion-padder :is(p, ul) {
             margin-inline-start: var(--date-slot);
         }
         .timeline-section .institution { font-size: 0.95rem; }
 
         /* Move metadata only when the list has room. The title keeps its grid track. */
-        @container entries (min-width: 36rem) {
+        @container entries (min-width: 50rem) {
             .timeline-section .accordion-header {
-                grid-template-areas: "date title . icon" ". company company icon";
+                grid-template-areas: "date title title title" ". company company icon";
             }
             .timeline-section .edu-card {
-                grid-template-areas: "date title . ." ". school school .";
+                grid-template-areas: "date title title title" ". school school .";
             }
             .timeline-section .edu-exchange {
-                grid-template-areas: "date title . ." ". detail detail .";
+                grid-template-areas: "date title title title" ". detail detail detail";
             }
         }
-        @container entries (min-width: 48rem) {
+        @container entries (min-width: 72rem) {
             .timeline-section .accordion-header { grid-template-areas: "date title company icon"; }
             .timeline-section .edu-card { grid-template-areas: "date title school ."; }
             .timeline-section .edu-exchange {
@@ -916,7 +942,7 @@
             <div class="accordion-item">
                 <div class="accordion-header" onclick="toggleAccordion(this)" role="button" tabindex="0" aria-expanded="false">
                     <div class="job-date" data-i18n="sncfDate">2024 — 2027</div>
-                    <div class="job-title" data-i18n="sncfTitle">Data Analyst — Contrôle de gestion &amp; RH</div>
+                    <div class="job-title"><span class="entry-title-text" data-i18n="sncfTitle">Data Analyst — Contrôle de gestion &amp; RH</span></div>
                     <div class="job-company institution">SNCF Voyageurs</div>
                     <div class="job-toggle"><i class="fa-solid fa-arrow-down"></i></div>
                 </div>
@@ -937,7 +963,7 @@
             <div class="accordion-item">
                 <div class="accordion-header" onclick="toggleAccordion(this)" role="button" tabindex="0" aria-expanded="false">
                     <div class="job-date">2024 — 2026</div>
-                    <div class="job-title" data-i18n="researchTitle">Recherche — Optimisation d'un assistant RH</div>
+                    <div class="job-title"><span class="entry-title-text" data-i18n="researchTitle">Recherche — Optimisation d'un assistant RH</span></div>
                     <div class="job-company institution">CNAM
                         <span class="institution-note" data-i18n="researchFocus">(IA générative)</span>
                     </div>
@@ -959,7 +985,7 @@
             <div class="accordion-item">
                 <div class="accordion-header" onclick="toggleAccordion(this)" role="button" tabindex="0" aria-expanded="false">
                     <div class="job-date" data-i18n="talendDate">2022</div>
-                    <div class="job-title" data-i18n="talendTitle">Traductrice technique & coordinatrice Agile</div>
+                    <div class="job-title"><span class="entry-title-text" data-i18n="talendTitle">Traductrice technique & coordinatrice Agile</span></div>
                     <div class="job-company institution">Talend
                         <span class="institution-note">(Qlik)</span>
                     </div>
@@ -986,17 +1012,17 @@
             <div class="education-grid">
                 <div class="edu-card">
                     <div class="edu-date">2024 — 2026</div>
-                    <div class="edu-title" data-i18n="education1">Master Transition numérique responsable &amp; co-design</div>
+                    <div class="edu-title"><span class="entry-title-text" data-i18n="education1">Master Transition numérique responsable &amp; co-design</span></div>
                     <div class="edu-school institution">CNAM</div>
                 </div>
                 <div class="edu-card">
                     <div class="edu-date">2021 — 2023</div>
-                    <div class="edu-title" data-i18n="education2">Master Études japonaises</div>
+                    <div class="edu-title"><span class="entry-title-text" data-i18n="education2">Master Études japonaises</span></div>
                     <div class="edu-school institution">INALCO</div>
                 </div>
                 <div class="edu-card edu-exchange">
                     <div class="edu-date">2017 — 2018</div>
-                    <div class="edu-title" data-i18n="education3">Un an d’échange à l’Université d’Osaka</div>
+                    <div class="edu-title"><span class="entry-title-text" data-i18n="education3">Un an d’échange à l’Université d’Osaka</span></div>
                     <p class="edu-detail" data-i18n="education3Detail">Dans le cadre de la licence d’interprétariat japonais à l’Université des études internationales de Shanghai (2015–2019).</p>
                 </div>
             </div>
@@ -1107,6 +1133,31 @@
         const cvDownload = document.getElementById('cvDownload');
         const designCreditLink = document.getElementById('designCreditLink');
 
+        // Measure each translation once for each typeface. CSS fits it throughout a resize.
+        function measureEntryTitles() {
+            const titles = [...document.querySelectorAll('.timeline-section .entry-title-text')];
+            const ruler = document.createElement('div');
+            ruler.className = 'title-ruler';
+            ruler.setAttribute('aria-hidden', 'true');
+            const samples = titles.map(title => {
+                const sample = document.createElement('span');
+                sample.className = 'entry-title-text';
+                sample.textContent = title.textContent;
+                ruler.append(sample);
+                return sample;
+            });
+            document.body.append(ruler);
+            for (const [width, property] of [['48rem', '--full-em'], ['18rem', '--compact-em']]) {
+                ruler.style.inlineSize = width;
+                const measures = samples.map(sample => sample.getBoundingClientRect().width / 64);
+                titles.forEach((title, i) => {
+                    if (measures[i] > 0) title.style.setProperty(property, measures[i].toFixed(4));
+                });
+            }
+            ruler.remove();
+        }
+
+        document.fonts?.addEventListener('loadingdone', measureEntryTitles);
         function setLanguage(lang, updateUrl = false) {
             const isEnglish = lang === 'en';
             const copy = translations[lang];
@@ -1134,6 +1185,7 @@
                 button.setAttribute('aria-pressed', String(isActive));
             });
 
+            measureEntryTitles();
             if (updateUrl && window.history?.replaceState) {
                 try {
                     const url = new URL(window.location.href);

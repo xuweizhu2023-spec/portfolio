@@ -1189,7 +1189,8 @@
             document.querySelector('meta[property="og:title"]').setAttribute('content', copy.metaTitle);
             document.querySelector('meta[property="og:description"]').setAttribute('content', copy.metaDescription);
             document.querySelector('meta[name="description"]').setAttribute('content', copy.metaDescription);
-            cvDownload.setAttribute('href', copy.cvFile + '?v=0b40056-324b66d');
+            const cvVersion = isEnglish ? '69675744a2' : '0b40056-324b66d';
+            cvDownload.setAttribute('href', copy.cvFile + '?v=' + cvVersion);
             cvDownload.setAttribute('download', copy.cvFile);
             cvDownload.setAttribute('aria-label', copy.downloadCv);
             designCreditLink.setAttribute('href', copy.designCreditHref);

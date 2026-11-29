@@ -744,9 +744,19 @@
         .edu-detail { grid-area: detail; color: var(--text-muted); }
         .job-title, .edu-title {
             min-width: 0;
-            text-align: start;
+            --title-measure: 17.5;
+            container-type: inline-size;
+            inline-size: 100%;
+            max-inline-size: calc(var(--title-measure) * 1em);
+            text-align: justify;
+            text-align-last: justify;
+            text-justify: inter-character;
             text-wrap: balance;
             line-height: 1.2;
+        }
+        .job-title > span, .edu-title > span {
+            display: block;
+            font-size: clamp(1rem, calc(100cqi / var(--title-measure)), 1em);
         }
         .institution {
             justify-self: start;
@@ -772,7 +782,7 @@
             }
             .edu-card { grid-template-areas: "date title school ."; }
             .edu-exchange { grid-template-areas: "date title . ." ". detail detail detail"; }
-            .job-title, .edu-title { text-align: end; }
+            .job-title, .edu-title { justify-self: end; }
             .accordion-padder p, .accordion-padder ul {
                 margin-inline-start: calc(var(--date-column) + var(--row-gap-x));
             }
@@ -787,6 +797,7 @@
         }
         @media (max-width: 1024px) {
             .hero-left h1 { font-size: min(4em, 15vw); font-size: min(4em, 19cqi); }
+            .accordion-header { grid-template-areas: "date icon" "title title" "company company"; }
             .edu-exchange { grid-template-areas: "date" "title" "detail"; }
             .institution { font-size: 0.95rem; }
         }
@@ -874,7 +885,7 @@
             <div class="accordion-item">
                 <div class="accordion-header" onclick="toggleAccordion(this)" role="button" tabindex="0" aria-expanded="false">
                     <div class="job-date" data-i18n="sncfDate">2024 — 2027</div>
-                    <div class="job-title" data-i18n="sncfTitle">Data Analyst — Contrôle de gestion &amp; RH</div>
+                    <div class="job-title"><span data-i18n="sncfTitle">Data Analyst — Contrôle de gestion &amp; RH</span></div>
                     <div class="job-company institution">SNCF Voyageurs</div>
                     <div class="job-toggle"><i class="fa-solid fa-arrow-down"></i></div>
                 </div>
@@ -895,7 +906,7 @@
             <div class="accordion-item">
                 <div class="accordion-header" onclick="toggleAccordion(this)" role="button" tabindex="0" aria-expanded="false">
                     <div class="job-date">2024 — 2026</div>
-                    <div class="job-title" data-i18n="researchTitle">Recherche — Optimisation d'un assistant RH</div>
+                    <div class="job-title"><span data-i18n="researchTitle">Recherche — Optimisation d'un assistant RH</span></div>
                     <div class="job-company institution">CNAM
                         <span class="institution-note" data-i18n="researchFocus">(IA générative)</span>
                     </div>
@@ -917,7 +928,7 @@
             <div class="accordion-item">
                 <div class="accordion-header" onclick="toggleAccordion(this)" role="button" tabindex="0" aria-expanded="false">
                     <div class="job-date" data-i18n="talendDate">2022</div>
-                    <div class="job-title" data-i18n="talendTitle">Traductrice technique & coordinatrice Agile</div>
+                    <div class="job-title"><span data-i18n="talendTitle">Traductrice technique & coordinatrice Agile</span></div>
                     <div class="job-company institution">Talend
                         <span class="institution-note">(Qlik)</span>
                     </div>
@@ -944,17 +955,17 @@
             <div class="education-grid">
                 <div class="edu-card">
                     <div class="edu-date">2024 — 2026</div>
-                    <div class="edu-title" data-i18n="education1">Master Transition numérique responsable &amp; co-design</div>
+                    <div class="edu-title"><span data-i18n="education1">Master Transition numérique responsable &amp; co-design</span></div>
                     <div class="edu-school institution">CNAM</div>
                 </div>
                 <div class="edu-card">
                     <div class="edu-date">2021 — 2023</div>
-                    <div class="edu-title" data-i18n="education2">Master Études japonaises</div>
+                    <div class="edu-title"><span data-i18n="education2">Master Études japonaises</span></div>
                     <div class="edu-school institution">INALCO</div>
                 </div>
                 <div class="edu-card edu-exchange">
                     <div class="edu-date">2017 — 2018</div>
-                    <div class="edu-title" data-i18n="education3">Un an d’échange à l’Université d’Osaka</div>
+                    <div class="edu-title"><span data-i18n="education3">Un an d’échange à l’Université d’Osaka</span></div>
                     <p class="edu-detail" data-i18n="education3Detail">Dans le cadre de la licence d’interprétariat japonais à l’Université des études internationales de Shanghai (2015–2019).</p>
                 </div>
             </div>

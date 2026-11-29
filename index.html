@@ -737,17 +737,7 @@
         }
         .sncf-details strong { display: block; text-align: start; }
         .accordion-padder .sncf-details li + li { margin-top: 1em; }
-        .edu-exchange {
-            grid-template-areas: "date title title" ". detail detail";
-            row-gap: 0.35em;
-        }
         .edu-detail { grid-area: detail; color: var(--text-muted); }
-        .job-title, .edu-title {
-            min-width: 0;
-            text-align: start;
-            text-align-last: start;
-            text-wrap: balance;
-        }
         .edu-card:hover { padding-inline-start: 0; }
         .edu-date { transition: transform 0.25s ease; }
         .edu-card:hover .edu-date { transform: translateX(8px); }
@@ -764,20 +754,71 @@
             margin-top: 0.18em;
             font-size: 0.875em;
         }
+        /* Both sections use the same left guide, including while their headings change rows. */
+        .timeline-section {
+            grid-template-columns: clamp(0px, calc(65vw - 27.3rem), 25%) minmax(0, 1fr);
+        }
+        .timeline-section > .section-body {
+            grid-column: 2;
+            min-inline-size: 0;
+            padding-inline: clamp(5vw, calc(10vw - 2rem), 7.5vw);
+            container: entries / inline-size;
+            --date-slot: clamp(0px, calc(62.5cqi - 14rem), min(23.5cqi, 12.5rem));
+            --institution-slot: clamp(0px, calc(75cqi - 27rem), 10.25rem);
+        }
+        .timeline-section .accordion-header, .timeline-section .edu-card {
+            grid-template-columns: var(--date-slot) minmax(0, 1fr) var(--institution-slot) 2.5rem;
+            gap: 0.35rem 0;
+        }
+        .timeline-section .accordion-header {
+            grid-template-areas: ". date date icon" ". title . icon" ". company company icon";
+        }
+        .timeline-section .edu-card {
+            grid-template-areas: ". date date ." ". title . ." ". school school .";
+        }
+        .timeline-section .edu-exchange {
+            grid-template-areas: ". date date ." ". title . ." ". detail detail .";
+        }
+        .job-title, .edu-title {
+            min-inline-size: 0;
+            max-inline-size: 34ch;
+            font-size: clamp(1.25rem, calc(1.05rem + 0.7cqi), 1.4rem);
+            line-height: 1.25;
+            text-align: start;
+            text-wrap: balance;
+            word-spacing: normal;
+            overflow-wrap: anywhere;
+        }
+        .timeline-section .accordion-padder :is(p, ul) {
+            margin-inline-start: var(--date-slot);
+        }
+        .timeline-section .institution { font-size: 0.95rem; }
+
+        /* Move metadata only when the list has room. The title keeps its grid track. */
+        @container entries (min-width: 36rem) {
+            .timeline-section .accordion-header {
+                grid-template-areas: "date title . icon" ". company company icon";
+            }
+            .timeline-section .edu-card {
+                grid-template-areas: "date title . ." ". school school .";
+            }
+            .timeline-section .edu-exchange {
+                grid-template-areas: "date title . ." ". detail detail .";
+            }
+        }
+        @container entries (min-width: 48rem) {
+            .timeline-section .accordion-header { grid-template-areas: "date title company icon"; }
+            .timeline-section .edu-card { grid-template-areas: "date title school ."; }
+            .timeline-section .edu-exchange {
+                grid-template-areas: "date title . ." ". detail detail detail";
+            }
+            .timeline-section .institution {
+                padding-inline-start: clamp(0.75rem, 2cqi, 1.25rem);
+                font-size: 1.05rem;
+            }
+        }
+
         @media (min-width: 1025px) {
-            .content-section {
-                --date-column: clamp(7.75rem, 12.7vw, 11.25rem);
-                --row-gap-x: clamp(0.75rem, 1.45vw, 1.25rem);
-            }
-            .accordion-header, .edu-card {
-                grid-template-columns: var(--date-column) minmax(0, 1fr) 9rem 1.25rem;
-                column-gap: var(--row-gap-x);
-            }
-            .edu-card { grid-template-areas: "date title school ."; }
-            .edu-exchange { grid-template-areas: "date title . ." ". detail detail detail"; }
-            .accordion-padder p, .accordion-padder ul {
-                margin-inline-start: calc(var(--date-column) + var(--row-gap-x));
-            }
             .hero {
                 grid-template-columns: minmax(0, 1fr) minmax(0, min(56.667vh, 38%)) minmax(0, 1.10fr);
                 column-gap: clamp(16px, 1.5vw, 24px);
@@ -789,13 +830,7 @@
         }
         @media (max-width: 1024px) {
             .hero-left h1 { font-size: min(4em, 15vw); font-size: min(4em, 19cqi); }
-            .edu-card {
-                grid-template-columns: minmax(0, 1fr) 25px;
-                column-gap: 15px;
-                grid-template-areas: "date date" "title ." "school school";
-            }
-            .edu-exchange { grid-template-areas: "date date" "title ." "detail detail"; }
-            .institution { font-size: 0.95rem; }
+            .timeline-section > .section-header { grid-column: 1 / -1; }
         }
         @media (max-width: 380px) {
             header { flex-wrap: wrap; gap: 0.25rem 0.6rem; padding-block: 1rem; }
@@ -872,7 +907,7 @@
     </section>
 
     <!-- EXPÉRIENCES -->
-    <section class="content-section">
+    <section class="content-section timeline-section">
         <div class="section-header animate-up">
             <h2 data-i18n="experienceHeading">Expériences</h2>
         </div>
@@ -943,7 +978,7 @@
     </section>
 
     <!-- FORMATIONS -->
-    <section class="content-section" style="border-bottom: none;">
+    <section class="content-section timeline-section" style="border-bottom: none;">
         <div class="section-header animate-up">
             <h2 data-i18n="educationHeading">Formation</h2>
         </div>
@@ -1072,52 +1107,6 @@
         const cvDownload = document.getElementById('cvDownload');
         const designCreditLink = document.getElementById('designCreditLink');
 
-        const entryTitles = document.querySelectorAll('.job-title, .edu-title');
-        let titleFrame = 0;
-
-        function fitTitleEdges() {
-            titleFrame = 0;
-            entryTitles.forEach(title => title.style.removeProperty('word-spacing'));
-
-            const range = document.createRange();
-            const spacing = Array.from(entryTitles, title => {
-                const text = title.firstChild;
-                if (!text || text.nodeType !== Node.TEXT_NODE) return 0;
-                const lines = new Map();
-                for (const word of text.data.matchAll(/\S+/g)) {
-                    range.setStart(text, word.index);
-                    range.setEnd(text, word.index + word[0].length);
-                    for (const rect of range.getClientRects()) {
-                        const line = lines.get(rect.top) ?? { left: rect.left, words: 0 };
-                        line.right = rect.right;
-                        line.words++;
-                        lines.set(rect.top, line);
-                    }
-                }
-                const width = title.getBoundingClientRect().width;
-                const limit = parseFloat(getComputedStyle(title).fontSize) * 0.20;
-                let available = Infinity;
-                for (const line of lines.values()) {
-                    if (line.words > 1) {
-                        const free = width - (line.right - line.left);
-                        available = Math.min(available, free / (line.words - 1));
-                    }
-                }
-                // Short titles retain their natural spacing. Nearly full lines can meet the edge.
-                if (available > limit && lines.size === 1) return 0;
-                return Math.max(0, Math.min(limit, available - 0.05));
-            });
-            entryTitles.forEach((title, i) => {
-                if (spacing[i] > 0) title.style.wordSpacing = spacing[i] + 'px';
-            });
-        }
-
-        function scheduleTitleLayout() {
-            if (!titleFrame) titleFrame = requestAnimationFrame(fitTitleEdges);
-        }
-        window.addEventListener('resize', scheduleTitleLayout);
-        document.fonts?.ready.then(scheduleTitleLayout);
-
         function setLanguage(lang, updateUrl = false) {
             const isEnglish = lang === 'en';
             const copy = translations[lang];
@@ -1145,7 +1134,6 @@
                 button.setAttribute('aria-pressed', String(isActive));
             });
 
-            scheduleTitleLayout();
             if (updateUrl && window.history?.replaceState) {
                 try {
                     const url = new URL(window.location.href);

@@ -738,9 +738,6 @@
         .sncf-details strong { display: block; text-align: start; }
         .accordion-padder .sncf-details li + li { margin-top: 1em; }
         .edu-detail { grid-area: detail; color: var(--text-muted); }
-        .edu-card:hover { padding-inline-start: 0; }
-        .edu-date { transition: transform 0.25s ease; }
-        .edu-card:hover .edu-date { transform: translateX(8px); }
         .institution {
             justify-self: start;
             text-align: start;
@@ -754,6 +751,29 @@
             margin-top: 0.18em;
             font-size: 0.875em;
         }
+        @media (min-width: 1025px) {
+            .hero {
+                grid-template-columns: minmax(0, 1fr) minmax(0, min(56.667vh, 38%)) minmax(0, 1.10fr);
+                column-gap: clamp(16px, 1.5vw, 24px);
+                min-height: max(100vh, 48rem);
+            }
+            .hero-left h1 { font-size: min(5.5em, 4.25vw); font-size: min(5.5em, 19cqi); }
+            .hero-center img { max-width: 100%; }
+            .hero-right { padding-left: 0; margin-block: 6rem calc(12vh + 180px); }
+        }
+        @media (max-width: 1024px) {
+            .hero-left h1 { font-size: min(4em, 15vw); font-size: min(4em, 19cqi); }
+        }
+        @media (max-width: 380px) {
+            header { flex-wrap: wrap; gap: 0.25rem 0.6rem; padding-block: 1rem; }
+            .nav-email { overflow-wrap: anywhere; }
+        }
+    </style>
+
+    <style id="desktop-entry-layout" media="not all and (max-width: 1024px) and (hover: none) and (pointer: coarse)">
+        .edu-card:hover { padding-inline-start: 0; }
+        .edu-date { transition: transform 0.25s ease; }
+        .edu-card:hover .edu-date { transform: translateX(8px); }
         /* Both sections use the same left guide, including while their headings change rows. */
         .timeline-section {
             grid-template-columns: clamp(0px, calc(65vw - 27.3rem), 25%) minmax(0, 1fr);
@@ -844,24 +864,15 @@
             }
         }
 
-        @media (min-width: 1025px) {
-            .hero {
-                grid-template-columns: minmax(0, 1fr) minmax(0, min(56.667vh, 38%)) minmax(0, 1.10fr);
-                column-gap: clamp(16px, 1.5vw, 24px);
-                min-height: max(100vh, 48rem);
-            }
-            .hero-left h1 { font-size: min(5.5em, 4.25vw); font-size: min(5.5em, 19cqi); }
-            .hero-center img { max-width: 100%; }
-            .hero-right { padding-left: 0; margin-block: 6rem calc(12vh + 180px); }
-        }
         @media (max-width: 1024px) {
-            .hero-left h1 { font-size: min(4em, 15vw); font-size: min(4em, 19cqi); }
             .timeline-section > .section-header { grid-column: 1 / -1; }
         }
-        @media (max-width: 380px) {
-            header { flex-wrap: wrap; gap: 0.25rem 0.6rem; padding-block: 1rem; }
-            .nav-email { overflow-wrap: anywhere; }
-        }
+    </style>
+
+    <style id="touch-entry-layout" media="(max-width: 1024px) and (hover: none) and (pointer: coarse)">
+        .edu-exchange { grid-template-areas: "date" "title" "detail"; }
+        .institution { font-size: 0.95rem; }
+        .edu-exchange { row-gap: 0.35em; }
     </style>
 </head>
 <body>
@@ -1133,8 +1144,11 @@
         const cvDownload = document.getElementById('cvDownload');
         const designCreditLink = document.getElementById('designCreditLink');
 
+        const desktopEntries = window.matchMedia(document.getElementById('desktop-entry-layout').media);
+
         // Measure each translation once for each typeface. CSS fits it throughout a resize.
         function measureEntryTitles() {
+            if (!desktopEntries.matches) return;
             const titles = [...document.querySelectorAll('.timeline-section .entry-title-text')];
             const ruler = document.createElement('div');
             ruler.className = 'title-ruler';
@@ -1157,6 +1171,7 @@
             ruler.remove();
         }
 
+        desktopEntries.addEventListener('change', measureEntryTitles);
         document.fonts?.addEventListener('loadingdone', measureEntryTitles);
         function setLanguage(lang, updateUrl = false) {
             const isEnglish = lang === 'en';

@@ -742,6 +742,12 @@
             row-gap: 0.35em;
         }
         .edu-detail { grid-area: detail; color: var(--text-muted); }
+        .job-title, .edu-title {
+            min-width: 0;
+            text-align: start;
+            text-wrap: balance;
+            line-height: 1.2;
+        }
         .institution {
             justify-self: start;
             text-align: start;
@@ -765,7 +771,8 @@
                 column-gap: var(--row-gap-x);
             }
             .edu-card { grid-template-areas: "date title school ."; }
-            .edu-exchange { grid-template-areas: "date title title title" ". detail detail detail"; }
+            .edu-exchange { grid-template-areas: "date title . ." ". detail detail detail"; }
+            .job-title, .edu-title { text-align: end; }
             .accordion-padder p, .accordion-padder ul {
                 margin-inline-start: calc(var(--date-column) + var(--row-gap-x));
             }
